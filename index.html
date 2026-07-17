@@ -1,0 +1,700 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield Predictive Security</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #050b14;
+            color: #f4f7fb;
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 11, 20, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 183, 255, 0.2);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00b7ff;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00b7ff;
+        }
+
+        .hero {
+            min-height: 100vh;
+            padding: 150px 8% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background:
+                radial-gradient(circle at 80% 30%, rgba(0, 183, 255, 0.2), transparent 35%),
+                linear-gradient(135deg, #050b14, #081827);
+        }
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5.5rem);
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #00b7ff;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #b7c4d4;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 30px;
+            background: #00b7ff;
+            color: #00101c;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 183, 255, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #00b7ff;
+            color: white;
+        }
+
+        .security-illustration {
+            width: 400px;
+            max-width: 100%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #aebdca;
+        }
+
+        .cards {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #0b1928, #07111d);
+            border: 1px solid rgba(0, 183, 255, 0.2);
+            border-radius: 18px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #00b7ff;
+            box-shadow: 0 15px 35px rgba(0, 183, 255, 0.12);
+        }
+
+        .icon {
+            font-size: 2.7rem;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #00b7ff;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #b5c1ce;
+        }
+
+        .predictive {
+            background: #07111d;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            gap: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            background: #0b1928;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #00b7ff;
+        }
+
+        .number {
+            min-width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #00b7ff;
+            color: #00101c;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .antivirus-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .badge {
+            display: inline-block;
+            width: fit-content;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            background: rgba(0, 183, 255, 0.12);
+            color: #00b7ff;
+            margin-bottom: 15px;
+        }
+
+        .recommendation {
+            margin-top: 15px;
+            color: #b9c5d1;
+        }
+
+        .network-section {
+            background:
+                linear-gradient(rgba(5, 11, 20, 0.92), rgba(5, 11, 20, 0.92)),
+                url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .network-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .network-content p {
+            color: #c1ccd7;
+            font-size: 1.1rem;
+        }
+
+        .quote {
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(135deg, #006b99, #002b40);
+        }
+
+        .quote h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .quote p {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        footer {
+            padding: 35px;
+            text-align: center;
+            background: #03070d;
+            color: #8493a2;
+        }
+
+        @media (max-width: 800px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                text-align: center;
+                flex-direction: column;
+                padding-top: 130px;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .security-illustration {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">CYBER<span>SHIELD</span></div>
+
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#predictiva">Seguridad Predictiva</a></li>
+            <li><a href="#red">Redes</a></li>
+            <li><a href="#endpoints">Endpoints</a></li>
+            <li><a href="#antivirus">Antivirus</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+
+    <div class="hero-text">
+        <h1>La seguridad que <span>se anticipa</span> al ataque.</h1>
+
+        <p>
+            La ciberseguridad predictiva utiliza el análisis de datos,
+            inteligencia artificial y monitoreo continuo para identificar
+            comportamientos sospechosos antes de que se conviertan en un ciberataque.
+        </p>
+
+        <a href="#predictiva" class="btn">Conocer más</a>
+        <a href="#antivirus" class="btn btn-outline">Ver protección</a>
+    </div>
+
+    <!-- Imagen / ilustración de seguridad -->
+    <svg class="security-illustration" viewBox="0 0 500 500">
+
+        <circle cx="250" cy="250" r="190"
+                fill="none"
+                stroke="#00b7ff"
+                stroke-width="2"
+                opacity="0.25"/>
+
+        <circle cx="250" cy="250" r="150"
+                fill="#071827"
+                stroke="#00b7ff"
+                stroke-width="5"/>
+
+        <!-- Escudo -->
+        <path d="M250 105
+                 L360 145
+                 V245
+                 C360 325 310 375 250 405
+                 C190 375 140 325 140 245
+                 V145 Z"
+              fill="#081827"
+              stroke="#00b7ff"
+              stroke-width="8"/>
+
+        <!-- Ojo -->
+        <path d="M180 250 Q250 170 320 250 Q250 330 180 250 Z"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="8"/>
+
+        <circle cx="250" cy="250" r="25"
+                fill="#00b7ff"/>
+
+        <!-- Líneas de conexión -->
+        <line x1="60" y1="130" x2="140" y2="175"
+              stroke="#00b7ff" stroke-width="4"/>
+
+        <line x1="440" y1="130" x2="360" y2="175"
+              stroke="#00b7ff" stroke-width="4"/>
+
+        <line x1="60" y1="370" x2="140" y2="325"
+              stroke="#00b7ff" stroke-width="4"/>
+
+        <line x1="440" y1="370" x2="360" y2="325"
+              stroke="#00b7ff" stroke-width="4"/>
+
+        <circle cx="60" cy="130" r="10" fill="#00b7ff"/>
+        <circle cx="440" cy="130" r="10" fill="#00b7ff"/>
+        <circle cx="60" cy="370" r="10" fill="#00b7ff"/>
+        <circle cx="440" cy="370" r="10" fill="#00b7ff"/>
+
+    </svg>
+
+</section>
+
+<section id="predictiva" class="predictive">
+
+    <div class="section-title">
+        <h2>¿Qué es la seguridad predictiva?</h2>
+
+        <p>
+            Una estrategia que busca detectar las amenazas antes de que causen daño.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🔍</div>
+            <h3>Analizar</h3>
+            <p>
+                Examina registros, tráfico de red y comportamientos
+                para encontrar patrones anormales.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Predecir</h3>
+            <p>
+                Utiliza inteligencia artificial y análisis de comportamiento
+                para anticipar posibles amenazas.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Prevenir</h3>
+            <p>
+                Bloquea actividades sospechosas antes de que puedan
+                comprometer la red o los dispositivos.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="red" class="network-section">
+
+    <div class="network-content">
+
+        <div class="section-title">
+            <h2>Seguridad de red</h2>
+            <p>La primera línea de defensa contra las amenazas externas.</p>
+        </div>
+
+        <p>
+            La seguridad de red protege las comunicaciones, servidores,
+            routers y dispositivos conectados. Una red segura monitorea
+            el tráfico para identificar conexiones sospechosas,
+            intentos de intrusión y comportamientos anormales.
+        </p>
+
+        <br>
+
+        <p>
+            Algunas medidas importantes son utilizar firewalls,
+            segmentar la red, mantener los dispositivos actualizados,
+            utilizar contraseñas seguras y supervisar continuamente
+            el tráfico de red.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="endpoints">
+
+    <div class="section-title">
+
+        <h2>Protección de Endpoints</h2>
+
+        <p>
+            Cada computador, teléfono y servidor puede convertirse en
+            una puerta de entrada para un atacante.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Computadores</h3>
+            <p>
+                Mantén actualizado el sistema operativo,
+                utiliza antivirus y evita instalar software de fuentes desconocidas.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>Dispositivos móviles</h3>
+            <p>
+                Descarga aplicaciones únicamente desde tiendas oficiales
+                y revisa cuidadosamente los permisos.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🗄️</div>
+            <h3>Servidores</h3>
+            <p>
+                Utiliza control de acceso, copias de seguridad,
+                monitoreo y actualizaciones de seguridad.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="predictive">
+
+    <div class="section-title">
+
+        <h2>¿Cómo evitar un ciberataque?</h2>
+
+        <p>
+            La prevención depende de combinar tecnología con buenas prácticas.
+        </p>
+
+    </div>
+
+    <div class="timeline">
+
+        <div class="step">
+            <div class="number">1</div>
+
+            <div>
+                <h3>Utiliza contraseñas fuertes</h3>
+
+                <p>
+                    Crea contraseñas largas, únicas y difíciles de adivinar.
+                    Evita utilizar la misma contraseña en todas tus cuentas.
+                </p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">2</div>
+
+            <div>
+                <h3>Activa la autenticación multifactor</h3>
+
+                <p>
+                    La autenticación multifactor agrega una capa adicional
+                    de protección incluso si una contraseña es robada.
+                </p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">3</div>
+
+            <div>
+                <h3>Mantén todo actualizado</h3>
+
+                <p>
+                    Las actualizaciones corrigen vulnerabilidades que podrían
+                    ser utilizadas por los ciberdelincuentes.
+                </p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">4</div>
+
+            <div>
+                <h3>Desconfía de enlaces sospechosos</h3>
+
+                <p>
+                    No abras enlaces ni archivos adjuntos de mensajes
+                    desconocidos o inesperados.
+                </p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="number">5</div>
+
+            <div>
+                <h3>Realiza copias de seguridad</h3>
+
+                <p>
+                    Las copias de seguridad ayudan a recuperar información
+                    después de ataques como el ransomware.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="antivirus">
+
+    <div class="section-title">
+
+        <h2>Programas de seguridad recomendados</h2>
+
+        <p>
+            Utiliza software legítimo y descárgalo siempre desde su sitio oficial.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card antivirus-card">
+
+            <div>
+                <span class="badge">Integrado en Windows</span>
+
+                <h3>Microsoft Defender</h3>
+
+                <p>
+                    Antivirus integrado en Windows que ofrece protección
+                    en tiempo real, detección de malware, protección contra
+                    amenazas y firewall.
+                </p>
+
+                <p class="recommendation">
+                    <strong>Ideal para:</strong> usuarios de Windows que desean
+                    protección integrada sin instalar otro antivirus.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card antivirus-card">
+
+            <div>
+                <span class="badge">Protección multicapa</span>
+
+                <h3>Bitdefender</h3>
+
+                <p>
+                    Ofrece protección contra malware, ransomware,
+                    phishing y amenazas de red mediante análisis de
+                    comportamiento y múltiples capas de defensa.
+                </p>
+
+                <p class="recommendation">
+                    <strong>Ideal para:</strong> usuarios que buscan una
+                    solución antivirus avanzada.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card antivirus-card">
+
+            <div>
+                <span class="badge">Antimalware</span>
+
+                <h3>Malwarebytes</h3>
+
+                <p>
+                    Está enfocado en detectar y eliminar malware,
+                    sitios maliciosos, amenazas web y programas potencialmente
+                    no deseados.
+                </p>
+
+                <p class="recommendation">
+                    <strong>Ideal para:</strong> análisis adicionales y
+                    protección complementaria.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="quote">
+
+    <h2>Protegemos cada dispositivo, aseguramos cada conexión.</h2>
+
+    <p>
+        La mejor defensa es detectar la amenaza antes de que se convierta en un ataque.
+    </p>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 CyberShield Predictive Security | Seguridad de Redes y Endpoints
+    </p>
+
+</footer>
+
+</body>
+</html>
